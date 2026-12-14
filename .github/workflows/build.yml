@@ -1,0 +1,25 @@
+name: Build Mod
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Build Fabric Mod
+        run: |
+          git clone -b 1.20.1 https://github.com/FabricMC/fabric-example-mod.git tmp
+          cp -r tmp/* . && cp tmp/.gitignore . 2>/dev/null || true
+          rm -rf tmp src/main/java/com/example src/client/java/com/example
+          mkdir -p src/client/java/com/voidvortex/armorhearts
+          mv ArmorHeartsClient.java src/client/java/com/voidvortex/armorhearts/
+          mv fabric.mod.json src/main/resources/
+          chmod +x gradlew
+          ./gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compiled-mod
+          path: build/libs/*.jar
