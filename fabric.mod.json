@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "armorhearts",
+  "version": "1.0.0",
+  "name": "armorhearts",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.voidvortex.armorhearts.ArmorHeartsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
